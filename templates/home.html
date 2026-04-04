@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-3">
+
+<!-- 🛍️ TOP PRODUCTS -->
+<div class="mb-4">
+  <h5 class="mb-3 fw-bold">Top Products</h5>
+
+  <div class="row g-4">
+
+    {% for product in products %}
+    <div class="col-md-3 col-sm-6 d-flex">
+
+      <div class="product-card p-3 text-center w-100">
+
+        <!-- IMAGE -->
+        <img src="{{ product.image_url or 'https://dummyjson.com/image/300x300' }}"
+             class="img-fluid mb-2 product-img">
+
+        <h6 class="fw-semibold">{{ product.title }}</h6>
+
+        <p class="text-success fw-bold">₹{{ product.price }}</p>
+
+        <!-- ✅ FIXED BUTTON -->
+        <form action="/add_to_cart/{{ product.id }}" method="POST">
+            <button class="btn btn-warning w-100">
+                🛒 Add to Cart
+            </button>
+        </form>
+
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+</div>
+
+{% endblock %}

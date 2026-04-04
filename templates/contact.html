@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+<!-- 🔷 HEADER -->
+<div class="bg-white p-5 rounded shadow-sm text-center mb-4">
+    <h2 class="fw-bold">Contact Us</h2>
+    <p class="text-muted">We would love to hear from you!</p>
+</div>
+
+<div class="row">
+
+    <!-- 📞 CONTACT DETAILS -->
+    <div class="col-md-5">
+        <div class="bg-white p-4 rounded shadow-sm h-100">
+
+            <h4 class="fw-bold mb-3">Get in Touch</h4>
+
+            <p><strong>📍 Address:</strong><br>
+            MyShop, Kochi, Kerala, India</p>
+
+            <p><strong>📞 Phone:</strong><br>
+            +91 98765 43210</p>
+
+            <p><strong>📧 Email:</strong><br>
+            support@myshop.com</p>
+
+            <p><strong>🕒 Working Hours:</strong><br>
+            Mon - Sat: 9:00 AM - 6:00 PM</p>
+
+        </div>
+    </div>
+
+    <!-- 📝 CONTACT FORM -->
+    <div class="col-md-7">
+        <div class="bg-white p-4 rounded shadow-sm">
+
+            <h4 class="fw-bold mb-3">Send Message</h4>
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label>Name</label>
+                    <input type="text" class="form-control" placeholder="Enter your name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input type="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Message</label>
+                    <textarea class="form-control" rows="4" placeholder="Write your message..." required></textarea>
+                </div>
+
+                <button class="btn btn-warning w-100">Send Message</button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

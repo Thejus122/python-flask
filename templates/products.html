@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4 fw-bold">Featured Products</h3>
+
+<!-- 🧱 Product Grid -->
+<div class="row g-4">
+
+{% for product in products %}
+<div class="col-md-3 col-sm-6 d-flex">
+
+    <div class="card shadow-sm w-100 h-100">
+
+        <!-- Product Image -->
+        <img src="{{ product.image_url or 'https://dummyjson.com/image/300x300' }}"
+             class="card-img-top product-img">
+
+        <!-- Product Details -->
+        <div class="card-body text-center d-flex flex-column">
+
+            <h6 class="fw-bold">{{ product.title }}</h6>
+
+            <p class="text-muted small">
+                {{ product.description[:60] }}...
+            </p>
+
+            <h5 class="text-success mt-auto">₹{{ product.price }}</h5>
+
+            <!-- ✅ CORRECT BUTTON -->
+            <form action="/add_to_cart/{{ product.id }}" method="POST">
+                <button class="btn btn-warning w-100 mt-2">
+                    🛒 Add to Cart
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- ❗ If no products -->
+{% if products|length == 0 %}
+<div class="alert alert-warning mt-4">
+    No products available. Please add products to database.
+</div>
+{% endif %}
+
+{% endblock %}
