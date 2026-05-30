@@ -11,11 +11,11 @@
 
     <div class="card shadow-sm w-100 h-100">
 
-        <!-- Product Image -->
+        
         <img src="{{ product.image_url or 'https://dummyjson.com/image/300x300' }}"
              class="card-img-top product-img">
 
-        <!-- Product Details -->
+        
         <div class="card-body text-center d-flex flex-column">
 
             <h6 class="fw-bold">{{ product.title }}</h6>
@@ -26,7 +26,7 @@
 
             <h5 class="text-success mt-auto">₹{{ product.price }}</h5>
 
-            <!-- ✅ CORRECT BUTTON -->
+            
             <form action="/add_to_cart/{{ product.id }}" method="POST">
                 <button class="btn btn-warning w-100 mt-2">
                     🛒 Add to Cart
@@ -42,7 +42,7 @@
 
 </div>
 
-<!-- ❗ If no products -->
+
 {% if products|length == 0 %}
 <div class="alert alert-warning mt-4">
     No products available. Please add products to database.
